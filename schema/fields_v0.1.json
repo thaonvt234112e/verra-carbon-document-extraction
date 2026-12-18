@@ -1,0 +1,1065 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VCS | Gold record v0.1",
+  "type": "object",
+  "properties": {
+    "doc_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field": {
+      "enum": [
+        "project_id",
+        "project_name",
+        "project_type",
+        "sectoral_scope",
+        "grouped_project",
+        "project_proponent",
+        "location",
+        "methodology",
+        "project_start_date",
+        "crediting_period",
+        "monitoring_period",
+        "er_exante_annual",
+        "er_exante_period",
+        "er_expost_net",
+        "validation_body"
+      ]
+    },
+    "value_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value_norm": {},
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "period": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "quote": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "found",
+        "not_in_doc",
+        "ambiguous",
+        "not_applicable"
+      ]
+    },
+    "annotator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string"
+    },
+    "template_version": {
+      "enum": [
+        "v3",
+        "v4.0",
+        "v4.1",
+        "v4.2",
+        "v4.3",
+        "v4.4"
+      ]
+    },
+    "section_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "section_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "document_type": {
+      "enum": [
+        "PD",
+        "MR"
+      ]
+    },
+    "vintage": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "doc_id",
+    "field",
+    "value_raw",
+    "value_norm",
+    "unit",
+    "scope",
+    "period",
+    "page",
+    "quote",
+    "status",
+    "annotator",
+    "note",
+    "template_version",
+    "section_number",
+    "section_title",
+    "document_type",
+    "vintage"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "project_id"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/project_id"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "project_name"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/project_name"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "project_type"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/project_type"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "sectoral_scope"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/sectoral_scope"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "grouped_project"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/grouped_project"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "project_proponent"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/project_proponent"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "location"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/location"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "methodology"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/methodology"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "project_start_date"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/project_start_date"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "crediting_period"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/crediting_period"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "monitoring_period"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/monitoring_period"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "er_exante_annual"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/er_exante_annual"
+          },
+          "unit": {
+            "const": "tCO2e/year"
+          },
+          "document_type": {
+            "enum": [
+              "PD"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "er_exante_period"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/er_exante_period"
+          },
+          "unit": {
+            "const": "tCO2e"
+          },
+          "document_type": {
+            "enum": [
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "er_expost_net"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/er_expost_net"
+          },
+          "unit": {
+            "const": "tCO2e"
+          },
+          "document_type": {
+            "enum": [
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "field": {
+            "const": "validation_body"
+          },
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "$ref": "#/$defs/validation_body"
+          },
+          "unit": {
+            "const": null
+          },
+          "document_type": {
+            "enum": [
+              "PD",
+              "MR"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_title": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "found"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value_norm": {
+            "type": "null"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^VCS[0-9]+$",
+      "description": "Mã định danh do Verra cấp",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Bìa MR hoặc PD có trường Project ID. Không tự điền mã từ tên tệp.",
+      "x-normalization": "Ghép VCS với dãy số, không có khoảng trắng.",
+      "x-correct": "MR 1 · 2548 → VCS2548.",
+      "x-confusion": "MR 1 · Version 02 là phiên bản báo cáo."
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tên chính thức của dự án",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Bìa PD, đối chiếu Project title trên MR.",
+      "x-normalization": "Bỏ khoảng trắng thừa, giữ tên, dấu và chữ hoa theo nguồn.",
+      "x-correct": "MR 1 · Grouped projects for Improved cookstove for climate and community action.",
+      "x-confusion": "MR 1 · SIPCO là tên viết tắt của tổ chức."
+    },
+    "project_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Loại hoạt động theo phân loại ghi trong hồ sơ",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Mục Sectoral Scope and Project Type.",
+      "x-normalization": "Giữ tên loại và mã nếu có. Lưu nhóm phân tầng VROD riêng.",
+      "x-correct": "MR 6 · Type II – Energy efficiency improvement project.",
+      "x-confusion": "MR 6 · 03 – Energy Demand là lĩnh vực, không phải loại hoạt động."
+    },
+    "sectoral_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{2}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Lĩnh vực VCS của hoạt động",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Mục Sectoral Scope and Project Type.",
+      "x-normalization": "Ghi mã hai chữ số, giữ số 0 đầu. Nếu nhiều mã, lưu danh sách duy nhất.",
+      "x-correct": "MR 6 · 03 – Energy Demand → [\"03\"].",
+      "x-confusion": "MR 6 · Type II không chuyển thành mã lĩnh vực 02."
+    },
+    "grouped_project": {
+      "type": "boolean",
+      "description": "Dự án có cấu trúc nhóm hay không",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Project Design hoặc mô tả trực tiếp trong phần tóm tắt. MR chỉ lấy nếu có thông tin rõ.",
+      "x-normalization": "true hoặc false theo phát biểu rõ ràng. Không suy false khi thiếu dữ liệu.",
+      "x-correct": "PD 4 · grouped project activity → true.",
+      "x-confusion": "MR 7 · chỉ thấy PA 001 ở một trang không đủ kết luận dự án đơn lẻ."
+    },
+    "project_proponent": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Tổ chức đứng tên chủ dự án",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Project Proponent trong PD, đối chiếu MR. Xét đúng vai trò nếu có nhiều tổ chức.",
+      "x-normalization": "Danh sách tên pháp nhân, giữ tên gốc. SIPCO và KCM là mã nhóm mẫu riêng.",
+      "x-correct": "MR 6 · Sustainability Investment Promotion and Development Joint Stock Company.",
+      "x-confusion": "VCS908 PD 4 · Wilmar Agro Vietnam Company Limited được ghi là Project Host."
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Địa điểm của dự án hoặc từng hoạt động",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Project Location, bảng PA và mô tả địa lý.",
+      "x-normalization": "Lưu tên gốc, chuẩn hóa dấu và khoảng trắng khi có căn cứ, giữ scope. Ánh xạ địa giới mới cần nguồn riêng.",
+      "x-correct": "MR 7 · Tuyen Quang → Tuyên Quang, scope PA 001.",
+      "x-confusion": "MR 7 · không gán tỉnh này cho cả dự án chín tỉnh."
+    },
+    "methodology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Mã và phiên bản phương pháp áp dụng",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Title and Reference of Methodology. Chỉ ghi các dòng phương pháp.",
+      "x-normalization": "Lưu danh sách cặp code và version. Chuẩn hóa AMS II.G thành AMS-II.G. Thiếu phiên bản ghi null.",
+      "x-correct": "MR 9 · AMS-II.G và AMS-I.E đều có version 12.0.",
+      "x-confusion": "MR 1 · VCS Standard 04.6 không phải phiên bản phương pháp."
+    },
+    "project_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Ngày thực tế bắt đầu dự án",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Project Start Date, xem phần giải thích nếu có nhiều ngày.",
+      "x-normalization": "Ngày ISO YYYY-MM-DD. Không tự điền ngày hoặc tháng còn thiếu.",
+      "x-correct": "MR 6 · 01-Nov-2021 → 2021-11-01.",
+      "x-confusion": "MR 1 · 08-Mar-2024 là ngày phát hành MR đầu tiên."
+    },
+    "crediting_period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        },
+        "kind": {
+          "enum": [
+            "fixed",
+            "renewable",
+            null
+          ]
+        },
+        "years": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "description": "Khoảng thời gian tạo tín chỉ được hồ sơ xác định",
+      "x-applies": "PD và MR",
+      "x-unit": null,
+      "x-source": "Project Crediting Period được ưu tiên hơn chú thích có điều kiện.",
+      "x-normalization": "Ngày đầu và cuối theo ISO, loại fixed hoặc renewable nếu có, số năm nếu nêu. Ghi điều kiện vào note.",
+      "x-correct": "PD 9 · fixed, 2021-11-01 đến 2031-10-31, 10 năm.",
+      "x-confusion": "PD 9 · chú thích 1 nói 5 năm nếu không phân phối lại bếp. Không thay giá trị chính."
+    },
+    "monitoring_period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "description": "Khoảng giám sát cụ thể của MR",
+      "x-applies": "MR",
+      "x-unit": null,
+      "x-source": "Bìa MR, đối chiếu mục tóm tắt.",
+      "x-normalization": "Một cặp ngày ISO mỗi MR. Tách vintage khi đọc từng năm.",
+      "x-correct": "MR 1 · 2023-07-01 đến 2024-02-29.",
+      "x-confusion": "MR 58 · 01-Jul-2023 đến 31-Dec-2023 chỉ là phần năm 2023."
+    },
+    "er_exante_annual": {
+      "type": "number",
+      "description": "Lượng giảm phát thải ước tính cho một năm",
+      "x-applies": "PD",
+      "x-unit": "tCO2e/year",
+      "x-source": "PD, bảng Project Scale và mô tả nêu rõ phạm vi.",
+      "x-normalization": "Số theo tCO2e/năm. Giữ phạm vi và cơ sở năm, không tự chia tổng kỳ.",
+      "x-correct": "PD 4 · 52,078 → 52078 tCO₂e/năm, PA 1.",
+      "x-confusion": "PD 9 · 520,780 là tổng ước tính nhiều năm."
+    },
+    "er_exante_period": {
+      "type": "number",
+      "description": "Lượng dự kiến đúng kỳ giám sát",
+      "x-applies": "MR",
+      "x-unit": "tCO2e",
+      "x-source": "MR, cột Ex-ante trong bảng so sánh.",
+      "x-normalization": "Số theo tCO2e. Giữ cùng kỳ và PA, không suy từ ước tính năm.",
+      "x-correct": "MR 58 · PA 1, tổng dự kiến 34814.",
+      "x-confusion": "MR 58 · 1708 là số đạt được, không phải dự kiến."
+    },
+    "er_expost_net": {
+      "type": "number",
+      "description": "Lượng giảm ròng được báo cáo cho một kỳ",
+      "x-applies": "MR",
+      "x-unit": "tCO2e",
+      "x-source": "MR, bảng tổng hợp theo vintage hoặc bảng PA, kiểm tra tiêu đề cột.",
+      "x-normalization": "Số theo tCO2e. Tách từng phạm vi, ghi vintage nếu có. Không lấy số tín chỉ phát hành.",
+      "x-correct": "MR 58 · toàn dự án 218129 tCO₂e trong kỳ 2023-07-01 đến 2024-02-29.",
+      "x-confusion": "MR 58 · 1708 chỉ thuộc PA 1. Số 164497 ở hàng năm 2023 dễ bị tách khỏi dòng."
+    },
+    "validation_body": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Đơn vị thẩm định cho chương trình VCS",
+      "x-applies": "MR, PD chỉ khi có bảng thẩm định",
+      "x-unit": null,
+      "x-source": "MR, Audit History, dòng VCS Validation. PD chỉ khi có bảng tương ứng.",
+      "x-normalization": "Giữ tên pháp nhân, chuẩn hóa khoảng trắng, ghi chú dòng gộp. Không dùng Verification hoặc dòng CDM.",
+      "x-correct": "MR 5 · Carbon Check (India) Private Ltd.",
+      "x-confusion": "MR 5 · Ecolance Private Limited thuộc lần xác minh thứ hai."
+    }
+  }
+}

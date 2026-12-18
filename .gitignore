@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+*.[pP][dD][fF]
+.env.*
+!.env.example
+*.zip
+03_DuLieu/pilot_v0/
